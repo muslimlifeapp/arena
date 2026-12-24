@@ -3279,7 +3279,7 @@ function initFireBtn() {
   if (document.getElementById('fireBtn')) return;
   var b = document.createElement('div');
   b.id = 'fireBtn';
-  b.textContent = '\u0636\u0631\u0628';
+  b.textContent = '\u0637\u0644\u0642';
   b.style.cssText = 'position:fixed;right:14px;bottom:96px;width:92px;height:92px;border-radius:50%;' +
     'display:flex;align-items:center;justify-content:center;font:900 17px/1 system-ui,sans-serif;' +
     'letter-spacing:0;color:#1a1206;background:radial-gradient(circle at 50% 35%,#ffd98a,#f0b551 62%,#c88a2c);' +
@@ -4170,7 +4170,7 @@ function mHudTick(dt) {
     hp.style.background = f > 0.5 ? 'linear-gradient(270deg,#8ff0d8,#35b8ae)'
       : f > 0.25 ? 'linear-gradient(270deg,#ffd98a,#e8b23c)'
       : 'linear-gradient(270deg,#ff8a6a,#c8382a)';
-    if (lbl) lbl.textContent = '\u0627\u0644\u0635\u062D\u0629 ' + arNum(Math.max(0, MATCH.hp)) + ' / ' + arNum(MATCH.maxHp);
+    if (lbl) lbl.textContent = '\u0627\u0644\u0635\u062D\u0629 ' + '\u2066' + arNum(Math.max(0, MATCH.hp)) + ' / ' + arNum(MATCH.maxHp) + '\u2069';
   }
   if (MATCH.mapT === undefined) MATCH.mapT = 0;
   MATCH.mapT += dt;
@@ -4304,11 +4304,15 @@ function mBotPose(b, dt) {
     chr.torso.rotation.x = -0.05 * sp + 0.22 * fl - 0.03 * aim;
     chr.torso.rotation.z = 0.06 * s * sp;
   }
-  r.armR.sh.rotation.x = b.rest.shR - 1.22 * aim + 0.35 * fl;
-  r.armR.el.rotation.x = b.rest.elR - 0.42 * aim;
-  r.armL.sh.rotation.x = b.rest.shL - 1.05 * aim + 0.30 * fl;
-  r.armL.el.rotation.x = b.rest.elL - 0.62 * aim;
-  if (b.deadT > 0) {
+  if (r.armR && r.armR.sh && r.armR.el) {
+    r.armR.sh.rotation.x = b.rest.shR - 1.22 * aim + 0.35 * fl;
+    r.armR.el.rotation.x = b.rest.elR - 0.42 * aim;
+  }
+  if (r.armL && r.armL.sh && r.armL.el) {
+    r.armL.sh.rotation.x = b.rest.shL - 1.05 * aim + 0.30 * fl;
+    r.armL.el.rotation.x = b.rest.elL - 0.62 * aim;
+  }
+  if (b.deadT > 0 && r.root) {
     var u = Math.min(1, b.deadT / 0.45);
     r.root.rotation.x = -1.45 * u;
     r.root.position.y = -0.02 * u;
